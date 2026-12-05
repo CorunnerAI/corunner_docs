@@ -4,9 +4,11 @@ sidebarTitle: "Microsoft Teams"
 description: "How to install Corunner in Microsoft Teams, mention @Corunner in channels and chats, and act on approvals directly inside Teams messages."
 ---
 
-Corunner runs inside Microsoft Teams so your team can mention `@Corunner` in channels and chats where you add the app. A Teams admin must connect your Corunner workspace and approve the requested organization permissions.
+Corunner runs inside Microsoft Teams so your team can chat with it directly or mention `@Corunner` in channels and group chats where you add the app.
 
 ## Install Corunner in Teams
+
+A Teams admin must upload and deploy Corunner through the Teams admin center, then connect your Corunner workspace.
 
 <Steps>
   <Step title="Download the Corunner Teams app">
@@ -14,33 +16,55 @@ Corunner runs inside Microsoft Teams so your team can mention `@Corunner` in cha
 
     Keep `corunner-teams-production.zip` intact. Teams needs the ZIP itself.
   </Step>
-  <Step title="Upload and add the app">
-    <Tabs>
-      <Tab title="Upload in Teams">
-        1. <a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Open Teams on the web</a> or use the Teams desktop app. Sign in with your work account and switch to the organization where you want to install Corunner.
-        2. In the left sidebar, select **Apps**, then **Manage your apps**.
-        3. Select **Upload an app** → **Upload a custom app**. Choose `corunner-teams-production.zip` from your downloads.
-        4. When the **Corunner** app details open, select **Add** and follow the prompts. Select **Open** to start a one-on-one chat, or choose the team, channel, or group chat where you want to add Corunner.
+  <Step title="Open the upload menu">
+    Open <a href="https://admin.teams.microsoft.com/policies/manage-apps" target="_blank" rel="noopener noreferrer">Manage apps in the Teams admin center</a> and sign in as a Teams admin for your organization. Under **Actions**, select **Upload new app**.
 
-        If **Upload a custom app** is missing, ask your Teams admin to enable **Upload custom apps** in your assigned <a href="https://admin.teams.microsoft.com/policies/app-setup" target="_blank" rel="noopener noreferrer">Teams app setup policy</a> or to upload the ZIP through the admin center. <a href="https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload#upload-your-app" target="_blank" rel="noopener noreferrer">See Microsoft's upload screens</a>.
-      </Tab>
-      <Tab title="Upload through the Teams admin center">
-        1. Open <a href="https://admin.teams.microsoft.com/policies/manage-apps" target="_blank" rel="noopener noreferrer">Manage apps in the Teams admin center</a> and sign in with your Teams admin account.
-        2. Select **Upload new app**, which may be under **Actions**.
-        3. Select **Upload**, choose `corunner-teams-production.zip`, and confirm the upload. It can take a few hours for Corunner to appear in your organization's app catalog.
-        4. <a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Open Teams on the web</a> or use the Teams desktop app. Go to **Apps** → **Built for your org**, select **Corunner**, and select **Add**. Follow the prompts to open a one-on-one chat or add Corunner where your team will use it.
+    <Frame>
+      ![Teams admin center with Manage apps selected and Upload new app highlighted in the Actions menu](/images/chat/microsoft-teams/upload-new-app.webp)
+    </Frame>
+  </Step>
+  <Step title="Upload the ZIP">
+    In the **Upload a custom app** dialog, select **Upload**. Choose `corunner-teams-production.zip` from your downloads and wait for the upload to finish.
 
-        If Corunner still doesn't appear after a few hours, check its availability for the intended users under **Teams apps** → **Manage apps**. <a href="https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings" target="_blank" rel="noopener noreferrer">See Microsoft's custom app settings guide</a>.
-      </Tab>
-    </Tabs>
+    <Frame>
+      ![Upload a custom app dialog with the Upload button highlighted](/images/chat/microsoft-teams/upload-zip.webp)
+    </Frame>
+  </Step>
+  <Step title="Open Manage access for Corunner">
+    On **Manage apps**, search for `Corunner`. Select the checkbox beside the Corunner app you uploaded, then select **Manage access** above the results.
+
+    <Frame>
+      ![Manage apps results for Corunner with its row selected and the Manage access button highlighted](/images/chat/microsoft-teams/manage-access.webp)
+    </Frame>
+  </Step>
+  <Step title="Assign Corunner to everyone">
+    Under **Make available to**, select **Everyone in the organization**. Under **Install for**, select **Everyone in the organization** to preinstall Corunner for your users. Select **Next**.
+
+    <Frame>
+      ![Manage access dialog with Everyone in the organization selected under both Make available to and Install for, and the Next button highlighted](/images/chat/microsoft-teams/assign-organization.webp)
+    </Frame>
+  </Step>
+  <Step title="Review and apply">
+    On **Review and Finish**, confirm that **Available to** and **Install for** both show **Everyone in the organization**. Select **Apply**. Availability changes usually appear in Teams within 24 hours.
+
+    <Frame>
+      ![Review and Finish screen showing organization-wide availability and installation, with the Apply button highlighted](/images/chat/microsoft-teams/review-and-apply.webp)
+    </Frame>
   </Step>
   <Step title="Connect your Corunner workspace">
     <a href="https://app.corunner.ai/onboarding" target="_blank" rel="noopener noreferrer">Open Corunner onboarding</a>. If prompted, sign in with your Teams admin account for the same organization. On **Connect your workspace**, select **Connect Microsoft Teams**. Review the requested permissions on Microsoft's consent screen and approve them to complete the connection.
   </Step>
+  <Step title="Open Corunner in Teams">
+    <a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Open Teams on the web</a> or use the Teams desktop app. In the left sidebar, select **More apps** (**…**) and search for `Corunner`. Select **Corunner** to open a chat.
+
+    <Frame>
+      ![Teams sidebar with the More apps menu open and the Corunner search result highlighted](/images/chat/microsoft-teams/open-corunner.webp)
+    </Frame>
+  </Step>
 </Steps>
 
 <Tip>
-  Not an admin? Corunner will show an **ask your admin** message and a shareable link you can send to the person who can complete the install.
+  If you need an admin to install Corunner, use **Copy link to share with your admin** on the Corunner onboarding page.
 </Tip>
 
 ## Mention @Corunner
