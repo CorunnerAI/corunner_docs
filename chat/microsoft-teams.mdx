@@ -4,23 +4,38 @@ sidebarTitle: "Microsoft Teams"
 description: "How to install Corunner in Microsoft Teams, mention @Corunner in channels and chats, and act on approvals directly inside Teams messages."
 ---
 
-Corunner runs inside Microsoft Teams so your team can mention `@Corunner` in any channel or chat without leaving Teams. Install requires a Teams admin because the app requests tenant-wide permissions during consent.
+Corunner runs inside Microsoft Teams so your team can mention `@Corunner` in channels and chats where you add the app. A Teams admin must connect your Corunner workspace and approve the requested organization permissions.
 
 ## Install Corunner in Teams
 
 <Steps>
-  <Step title="Add the Corunner app in Teams">
-    First add the Corunner app in Microsoft Teams from the Teams app store.
+  <Step title="Download the Corunner Teams app">
+    [Download the production Teams app ZIP](https://raw.githubusercontent.com/CorunnerAI/corunner_docs/main/downloads/corunner-teams-production.zip).
 
-    <Info>
-      The Corunner listing in the Teams Marketplace is coming soon. Until it is public, your Corunner contact will share the app package so a Teams admin can side-load it.
-    </Info>
+    Keep `corunner-teams-production.zip` intact. Teams needs the ZIP itself.
   </Step>
-  <Step title="Return to the Corunner onboarding page">
-    Open the Corunner sign-in page and complete SSO with your Teams account. You will land on **Connect your workspace**.
+  <Step title="Upload and add the app">
+    <Tabs>
+      <Tab title="Upload in Teams">
+        1. Open Teams on your desktop or in a browser. Sign in with your work account and switch to the organization where you want to install Corunner.
+        2. In the left sidebar, select **Apps**, then **Manage your apps**.
+        3. Select **Upload an app** → **Upload a custom app**. Choose `corunner-teams-production.zip` from your downloads.
+        4. When the **Corunner** app details open, select **Add** and follow the prompts. Select **Open** to start a one-on-one chat, or choose the team, channel, or group chat where you want to add Corunner.
+
+        If **Upload a custom app** is missing, ask your Teams admin to enable custom app uploads for your account or upload the ZIP through the Teams admin center. [Microsoft's custom app upload guide](https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload) covers the Teams upload screens.
+      </Tab>
+      <Tab title="Upload through the Teams admin center">
+        1. Sign in to the [Teams admin center](https://admin.teams.microsoft.com/) with your Teams admin account.
+        2. Go to **Teams apps** → **Manage apps**. Select **Upload new app**, which may be under **Actions**.
+        3. Select **Upload**, choose `corunner-teams-production.zip`, and confirm the upload. It can take a few hours for Corunner to appear in your organization's app catalog.
+        4. In the Teams client, go to **Apps** → **Built for your org**, select **Corunner**, and select **Add**. Follow the prompts to open a one-on-one chat or add Corunner where your team will use it.
+
+        If Corunner still doesn't appear after a few hours, check its availability for the intended users under **Teams apps** → **Manage apps**. [Microsoft's custom app settings guide](https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings) covers app availability and upload policies.
+      </Tab>
+    </Tabs>
   </Step>
-  <Step title="Click Connect Microsoft Teams">
-    Connecting requires a Microsoft Teams admin. You will approve the permissions Corunner can access across your organization.
+  <Step title="Connect your Corunner workspace">
+    Open your organization's Corunner sign-in page and sign in with your Teams admin account for the same organization. On **Connect your workspace**, select **Connect Microsoft Teams**. Review the requested permissions on Microsoft's consent screen and approve them to complete the connection.
   </Step>
 </Steps>
 
@@ -30,7 +45,7 @@ Corunner runs inside Microsoft Teams so your team can mention `@Corunner` in any
 
 ## Mention @Corunner
 
-Once installed, mention `@Corunner` in any channel, group chat, or one-on-one chat:
+After you connect your workspace, open your chat with Corunner or mention `@Corunner` in a channel or group chat where you added the app.
 
 ```text Teams
 @Corunner summarize this thread and pull out the action items
